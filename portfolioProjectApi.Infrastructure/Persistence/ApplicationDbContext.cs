@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using PortfolioProject.Data.Entities;
 using System.Reflection;
 
-namespace PortfolioProject.Infrastructure.Context
+namespace portfolioProjectApi.Infrastructure.Persistence
 {
     public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     {

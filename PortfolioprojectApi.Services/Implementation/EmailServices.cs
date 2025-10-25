@@ -2,8 +2,8 @@
 using MailKit.Security;
 using Microsoft.Extensions.Options;
 using MimeKit;
+using PortfolioProject.core.Interfaces;
 using PortfolioProject.Data.Helpers;
-using PortfolioProject.Services.Abstract;
 
 namespace PortfolioProject.Services.Implementation
 {

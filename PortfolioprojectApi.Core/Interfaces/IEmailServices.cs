@@ -1,4 +1,4 @@
-﻿namespace PortfolioProject.Services.Abstract
+﻿namespace PortfolioProject.core.Interfaces
 {
     public interface IEmailServices
     {

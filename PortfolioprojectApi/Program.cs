@@ -2,17 +2,19 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PortfolioProject.core;
 using PortfolioProject.Data.Helpers;
-using PortfolioProject.Infrastructure.Context;
+using PortfolioProject.Infrastructure;
 using PortfolioProject.Services;
+using portfolioProjectApi.Infrastructure.Persistence;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
-var configuration = builder.Configuration;
 // Add services to the container.
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDbContext<ApplicationDbContext>(option =>
 {
@@ -28,11 +30,14 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 
 #region Dependency injections
 
-builder.Services.Configure<EmailSettings>(options => { configuration.GetSection("emailSettings").Bind(options); });
-builder.Services.Configure<JwtSettings>(options => { configuration.GetSection("Jwt").Bind(options); });
+builder.Services.Configure<EmailSettings>(options => { builder.Configuration.GetSection("emailSettings").Bind(options); });
+builder.Services.Configure<JwtSettings>(options => { builder.Configuration.GetSection("Jwt").Bind(options); });
 
-builder.Services.AddApplicationServices();
-builder.Services.AddCoreServices(configuration);
+#region Dependency injections
+builder.Services.AddInfrastructureServices();
+builder.Services.AddServiceRegistration();
+builder.Services.AddCoreServices(builder.Configuration);
+#endregion
 #endregion
 
 

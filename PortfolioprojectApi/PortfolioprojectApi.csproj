@@ -25,6 +25,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PortfolioprojectApi.Core\PortfolioprojectApi.Core.csproj" />
+    <ProjectReference Include="..\PortfolioprojectApi.Data\PortfolioprojectApi.Data.csproj" />
+    <ProjectReference Include="..\portfolioProjectApi.Infrastructure\portfolioProjectApi.Infrastructure.csproj" />
+    <ProjectReference Include="..\PortfolioprojectApi.Services\PortfolioprojectApi.Services.csproj" />
   </ItemGroup>
 
 </Project>

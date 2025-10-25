@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
+using PortfolioProject.core.Interfaces;
 using PortfolioProject.core.Responses;
-using PortfolioProject.Services.Abstract;
 
 namespace PortfolioProject.core.Features.ApllicationUser.Commands
 {
