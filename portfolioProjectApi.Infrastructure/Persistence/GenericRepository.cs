@@ -97,6 +97,17 @@ namespace PortfolioprojectApi.Infrastructure.Implementation
         {
             return predicate == null ? await _dbSet.CountAsync() : await _dbSet.CountAsync(predicate);
         }
+
+        public IQueryable<TEntity> GetQueryable()
+        {
+            return _dbSet.AsQueryable();
+        }
+
+
+        public IQueryable<TEntity> GetQueryable(Expression<Func<TEntity, bool>> predicate)
+        {
+            return _dbSet.Where(predicate).AsQueryable();
+        }
     }
 
 }

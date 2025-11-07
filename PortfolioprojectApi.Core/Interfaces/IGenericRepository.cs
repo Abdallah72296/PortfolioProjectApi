@@ -25,5 +25,7 @@ namespace PortfolioprojectApi.Services.Abstract
 
         Task<bool> ExistsAsync(Expression<Func<TEntity, bool>> predicate);
         Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate = null);
+        IQueryable<TEntity> GetQueryable();
+        IQueryable<TEntity> GetQueryable(Expression<Func<TEntity, bool>> predicate);
     }
 }

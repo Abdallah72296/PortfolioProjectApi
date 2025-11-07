@@ -85,6 +85,11 @@ namespace PortfolioprojectApi.Core.Features.Portfolios.Commands
                 Attachments? profileAttachment = null;
 
                 var userId = _httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                //var userT = _httpContextAccessor.HttpContext?.User;
+                //var userId = userT?.FindFirst(ClaimTypes.NameIdentifier)?.Value
+                //          ?? userT?.FindFirst("nameid")?.Value
+                //          ?? userT?.FindFirst("sub")?.Value;
+
                 if (string.IsNullOrEmpty(userId))
                     return ApiResponse<string>.Failure("User not logged in", System.Net.HttpStatusCode.Unauthorized);
 
